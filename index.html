@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K. Sai Sri Sahith | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg: #050505;
+            --card-bg: rgba(18, 18, 18, 0.9);
+            --primary: #8B5CF6;
+            --text-main: #ffffff;
+            --text-dim: #a1a1aa;
+            --border: #27272a;
+            --transition: all 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--bg); color: var(--text-main); overflow-x: hidden; }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: var(--transition); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1.5rem 10%; position: fixed; width: 100%; top: 0;
+            background: rgba(5, 5, 5, 0.8); backdrop-filter: blur(12px); z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+        .logo { font-weight: 800; font-style: italic; font-size: 1.2rem; }
+        .nav-links a { color: var(--text-dim); text-decoration: none; margin-left: 2rem; font-size: 0.9rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+
+        .hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+        .hero h1 { font-size: clamp(2rem, 6vw, 4rem); font-weight: 800; }
+        .hero h1 span { color: var(--primary); }
+        .hero p { max-width: 600px; color: var(--text-dim); margin-top: 1rem; line-height: 1.6; }
+
+        .ticker { padding: 30px 0; background: #0a0a0a; border-y: 1px solid var(--border); overflow: hidden; white-space: nowrap; display: flex; }
+        .ticker-track { display: flex; animation: ticker-scroll 25s linear infinite; }
+        .ticker-track span { font-size: 1.8rem; font-weight: 900; color: #1a1a1a; margin: 0 40px; letter-spacing: 4px; }
+        @keyframes ticker-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        section { padding: 100px 10%; max-width: 1200px; margin: 0 auto; }
+        .section-title { font-size: 2.5rem; margin-bottom: 3rem; text-align: center; }
+
+        .track-wrapper { position: relative; max-width: 800px; margin: 0 auto; padding: 20px 0; }
+        .line-bg { position: absolute; left: 20px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+        .line-progress { position: absolute; left: 20px; top: 0; width: 2px; background: var(--primary); height: 0; transition: height 0.1s linear; box-shadow: 0 0 15px var(--primary); }
+        
+        .track-item { position: relative; padding-left: 60px; margin-bottom: 40px; }
+        .track-dot { position: absolute; left: 11px; top: 5px; width: 20px; height: 20px; background: var(--bg); border: 3px solid var(--border); border-radius: 50%; z-index: 2; transition: 0.3s; }
+        .track-item.active .track-dot { border-color: var(--primary); background: var(--primary); }
+
+        .card { background: var(--card-bg); padding: 25px; border-radius: 15px; border: 1px solid var(--border); transition: 0.3s; }
+        .track-item.active .card { border-color: rgba(139, 92, 246, 0.4); }
+
+        .tag-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+        .tag { font-size: 0.75rem; padding: 5px 12px; border: 1px solid var(--border); border-radius: 20px; color: var(--text-dim); }
+        .track-item.active .tag { border-color: var(--primary); color: white; }
+
+        .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .project-card { background: var(--card-bg); border-radius: 20px; border: 1px solid var(--border); overflow: hidden; }
+        .project-img { height: 180px; background: linear-gradient(45deg, #1e1b4b, #581c87); }
+
+        .contact-box { background: var(--card-bg); padding: 50px; border-radius: 30px; border: 1px solid var(--border); text-align: center; }
+        .socials a { color: var(--text-dim); font-size: 1.5rem; margin: 0 15px; transition: 0.3s; }
+        .socials a:hover { color: var(--primary); }
+
+        @media (max-width: 768px) { nav { padding: 1rem 5%; } .nav-links { display: none; } section { padding: 60px 5%; } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Developer</div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#education">Education</a>
+        </div>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="reveal">
+            <h1>Hey!, I am <span>Sai Sri Sahith</span></h1>
+            <h2 style="font-weight: 400; color: var(--text-dim); margin-top: 10px;">Graphic Designer | Content Creator | Web Developer</h2>
+            <p>B.Tech CSE (AI & ML) student combining technical knowledge with creativity to build engaging digital experiences for startups and creators.</p>
+        </div>
+    </header>
+
+    <div class="ticker">
+        <div class="ticker-track">
+            <span>PHOTOSHOP</span><span>CANVA</span><span>CAPCUT</span><span>PREMIERE PRO</span><span>HTML</span><span>CSS</span><span>JAVA</span><span>C</span>
+            <span>PHOTOSHOP</span><span>CANVA</span><span>CAPCUT</span><span>PREMIERE PRO</span><span>HTML</span><span>CSS</span><span>JAVA</span><span>C</span>
+        </div>
+    </div>
+
+    <section id="about" class="reveal">
+        <h3 class="section-title">About Me</h3>
+        <div class="card">
+            <p style="color: var(--text-dim); line-height: 1.8;">
+                I am a B.Tech CSE (AI & ML) student with hands-on experience in graphic design, video editing, and web development. I specialize in creating eye-catching digital content and have designed over 30 thumbnails that significantly increased client engagement. I am passionate about collaborating with brands to deliver customized creative solutions.
+            </p>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h3 class="section-title reveal">Technical Skills</h3>
+        <div class="track-wrapper">
+            <div class="line-bg"></div>
+            <div class="line-progress" id="skillsLine"></div>
+
+            <div class="track-item skill-item">
+                <div class="track-dot"></div>
+                <div class="card">
+                    <h4>Design & Video</h4>
+                    <div class="tag-group">
+                        <span class="tag">Photoshop</span><span class="tag">Canva</span>
+                        <span class="tag">CapCut</span><span class="tag">Premiere Pro</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="track-item skill-item">
+                <div class="track-dot"></div>
+                <div class="card">
+                    <h4>Programming & Web</h4>
+                    <div class="tag-group">
+                        <span class="tag">HTML</span><span class="tag">CSS</span>
+                        <span class="tag">C</span><span class="tag">Java</span><span class="tag">Python</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="track-item skill-item">
+                <div class="track-dot"></div>
+                <div class="card">
+                    <h4>Other Specialties</h4>
+                    <div class="tag-group">
+                        <span class="tag">Content Creation</span><span class="tag">Branding</span>
+                        <span class="tag">Social Media Management</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="reveal">
+        <h3 class="section-title"> Projects</h3>
+        <div class="project-grid">
+            <div class="project-card">
+                <div class="project-img"></div>
+                <div style="padding: 20px;">
+                    <h4>Personal Portfolio</h4>
+                    <p style="color: var(--text-dim); font-size: 0.85rem; margin-top: 10px;">Developed a personal portfolio website using HTML and CSS to showcase creative work.</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-img" style="background: linear-gradient(45deg, #2e1065, #7e22ce);"></div>
+                <div style="padding: 20px;">
+                    <h4>AI Mini Project</h4>
+                    <p style="color: var(--text-dim); font-size: 0.85rem; margin-top: 10px;">Created a basic Machine Learning model as part of academic coursework.</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-img" style="background: linear-gradient(45deg, #064e3b, #059669);"></div>
+                <div style="padding: 20px;">
+                    <h4>Branding Kits</h4>
+                    <p style="color: var(--text-dim); font-size: 0.85rem; margin-top: 10px;">Designed comprehensive branding kits and social media posts for emerging startups.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <h3 class="section-title reveal">Education</h3>
+        <div class="track-wrapper">
+            <div class="line-bg"></div>
+            <div class="line-progress" id="eduLine"></div>
+
+            <div class="track-item edu-item">
+                <div class="track-dot"></div>
+                <div class="card">
+                    <span style="color: var(--primary); font-weight: bold; font-size: 0.8rem;">Aug 2024 - May 2028</span>
+                    <h4>B.Tech in CSE (AI & ML)</h4>
+                    <p style="color: var(--text-dim); font-size: 0.9rem;">Avanthi's ST. Theresa Institute of Engineering & Technology</p>
+                </div>
+            </div>
+
+            <div class="track-item edu-item">
+                <div class="track-dot"></div>
+                <div class="card">
+                    <span style="color: var(--primary); font-weight: bold; font-size: 0.8rem;">Aug 2022 - May 2024</span>
+                    <h4>Intermediate (Vocational CSE)</h4>
+                    <p style="color: var(--text-dim); font-size: 0.9rem;">S.V.K.P & P.V Junior College, Penugonda</p>
+                </div>
+            </div>
+            <div class="track-item edu-item">
+                <div class="track-dot"></div>
+                <div class="card">
+                    <span style="color: var(--primary); font-weight: bold; font-size: 0.8rem;">Jul 2021 - Jun 2022</span>
+                    <h4>S S C Board Of Secondary Education </h4>
+                    <p style="color: var(--text-dim); font-size: 0.9rem;">S.V.G High School , Maruteru</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="reveal">
+        <div class="contact-box">
+            <h2>Let's Collaborate</h2>
+            <p style="color: var(--text-dim); margin-top: 10px;">Reach out for creative solutions in design, video, or development.</p>
+            <p style="margin-top: 20px; font-weight: 600;"> Let's Talk </p>
+            <div class="socials" style="margin-top: 30px;">
+                <a href="https://www.linkedin.com/in/kambala-sai-sri-sahith-917313354?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class="fab fa-linkedin"></i></a>
+                <a href="mailto:saikambala2006@gmail.com"><i class="fas fa-envelope"></i></a>
+                <a href="https://www.instagram.com/mr_classy_sai?igsh=NTZxZDl4MjB2MGNo"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer style="padding: 40px; text-align: center; color: #333; font-size: 0.8rem; border-top: 1px solid var(--border);">
+        &copy; 2024 K. Sai Sri Sahith. West Godavari, AP, India.
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        function updateLine(lineId, itemsClass, wrapperClass) {
+            const line = document.getElementById(lineId);
+            const items = document.querySelectorAll(itemsClass);
+            const wrapper = document.querySelector(wrapperClass);
+            if (!wrapper) return;
+            const rect = wrapper.getBoundingClientRect();
+            const viewportH = window.innerHeight;
+            let progress = (viewportH / 1.5 - rect.top) / rect.height * 100;
+            progress = Math.min(Math.max(progress, 0), 100);
+            line.style.height = `${progress}%`;
+            items.forEach(item => {
+                const itemTop = item.getBoundingClientRect().top;
+                if (itemTop < viewportH / 1.5) item.classList.add('active');
+                else item.classList.remove('active');
+            });
+        }
+
+        window.addEventListener('scroll', () => {
+            updateLine('skillsLine', '.skill-item', '#skills .track-wrapper');
+            updateLine('eduLine', '.edu-item', '#education .track-wrapper');
+        });
+    </script>
+</body>
+</html>
+    
